@@ -26,12 +26,25 @@ export default function Home() {
           logos={[
             { src: "/logo/vivenda.jpg", alt: "Empresa 1" },
             { src: "/logo/fisioforma.jpg", alt: "Empresa 2" },
+            { src: "/logo/larulp.png", alt: "Empresa 3" },
           ]}
-          testimonial={{
-            quote: "Serviço impecável do início ao fim. Comida deliciosa!",
-            author: "Mariana A.",
-            role: "Evento corporativo",
-          }}
+          testimonials={[
+            {
+              quote: "Serviço impecável do início ao fim. Comida deliciosa!",
+              author: "Mariana A.",
+              role: "Evento corporativo",
+            },
+            {
+              quote: "Superaram todas as minhas expectativas! A apresentação dos pratos estava impecável e o sabor estava divino.",
+              author: "Patrícia Silva",
+              role: "Casamento",
+            },
+            {
+              quote: "Profissionalismo desde o primeiro contato até o final do evento. A equipe foi super atenciosa e prestativa!",
+              author: "Ricardo Oliveira",
+              role: "Evento corporativo",
+            },
+          ]}
         />
         <AboutBuffet />
         <ServicesEvents
@@ -74,7 +87,7 @@ export default function Home() {
         <MenuPackages />
         <Differentials />
         <HireProcess />
-        <FinalCTA />
+        {/* <FinalCTA /> */}
         <Footer />
       </main>
     </>

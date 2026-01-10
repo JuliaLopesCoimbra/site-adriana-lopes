@@ -5,8 +5,9 @@ import React from "react";
 /**
  * Differentials – Sessão de diferenciais (bullets/ícones + imagem ao lado)
  * - Visual com gradiente baseado em #8a303a
- * - Ícones SVG mínimos, acessíveis
+ * - Ícones SVG detalhados e elegantes
  * - Imagem grande à direita no desktop (acima no mobile)
+ * - Animações suaves e efeitos hover sofisticados
  *
  * Uso: <Differentials />
  */
@@ -17,53 +18,120 @@ const BRAND = {
 };
 
 const DIFFERENTIALS = [
-  { title: "Gastronomia assinada por chef", icon: <ChefHatIcon /> },
-  { title: "Atendimento no local (garçons inclusos)", icon: <WaiterIcon /> },
-  { title: "Personalização total do cardápio", icon: <CustomizeIcon /> },
-  { title: "Equipamentos e estrutura incluídos", icon: <StructureIcon /> },
+  { 
+    title: "Gastronomia assinada por chef", 
+    icon: <ChefHatIcon />,
+    description: "Receitas exclusivas preparadas por chefs especializados"
+  },
+  { 
+    title: "Atendimento no local (garçons inclusos)", 
+    icon: <WaiterIcon />,
+    description: "Equipe treinada para garantir excelência no serviço"
+  },
+  { 
+    title: "Personalização total do cardápio", 
+    icon: <CustomizeIcon />,
+    description: "Menu adaptado às suas preferências e necessidades"
+  },
+  { 
+    title: "Equipamentos e estrutura incluídos", 
+    icon: <StructureIcon />,
+    description: "Tudo necessário para um evento perfeito, sem surpresas"
+  },
 ];
 
 export default function Differentials() {
   return (
     <section
       aria-label="Diferenciais do Buffet"
-      className="relative"
-      style={{
-        background: `
-          radial-gradient(90% 140% at 0% 0%, rgba(${BRAND.baseRgb},0.28) 0%, rgba(${BRAND.baseRgb},0) 55%),
-          radial-gradient(70% 120% at 100% 10%, rgba(${BRAND.baseRgb},0.22) 0%, rgba(${BRAND.baseRgb},0) 60%),
-          linear-gradient(135deg, ${shade(BRAND.base, -12)} 0%, ${shade(
-          BRAND.base,
-          -20
-        )} 45%, ${shade(BRAND.base, -24)} 100%)
-        `,
-      }}
+      className="relative overflow-hidden bg-white"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:gap-12">
+      {/* Elementos decorativos de fundo */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div 
+          className="absolute -left-20 -top-20 h-96 w-96 rounded-full opacity-5 blur-3xl"
+          style={{ background: `radial-gradient(circle, rgba(${BRAND.baseRgb},0.4), transparent)` }}
+        />
+        <div 
+          className="absolute -right-20 -bottom-20 h-96 w-96 rounded-full opacity-5 blur-3xl"
+          style={{ background: `radial-gradient(circle, rgba(${BRAND.baseRgb},0.4), transparent)` }}
+        />
+      </div>
+
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:gap-16 lg:py-28">
         {/* Coluna de texto / bullets */}
-        <div>
-          <header className="mb-6">
-            <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
-              Diferenciais
+        <div className="space-y-8">
+          <header className="space-y-4">
+            <div className="inline-block">
+              <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-wider text-gray-500">
+                Por que escolher
+              </span>
+            </div>
+            <h2 className="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl lg:text-5xl">
+              Nossos <span style={{ color: BRAND.base }}>Diferenciais</span>
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-white/80 md:text-base">
-              Respostas às principais objeções e garantias para você contratar com
-              tranquilidade.
+            <p className="max-w-xl text-base leading-relaxed text-gray-600 md:text-lg">
+              Garantias e benefícios exclusivos para tornar seu evento inesquecível. 
+              Experiência completa do planejamento à execução.
             </p>
           </header>
 
-          <ul className="grid gap-4">
-            {DIFFERENTIALS.map((item) => (
+          <ul className="grid gap-5">
+            {DIFFERENTIALS.map((item, index) => (
               <li
                 key={item.title}
-                className="group flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm transition hover:bg-white/10"
+                className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-gray-50/50 p-5 transition-all duration-300 hover:border-gray-300 hover:bg-white hover:shadow-xl hover:shadow-gray-200/50 hover:-translate-y-1"
+                style={{
+                  animation: `fadeInUp 0.6s ease-out ${index * 0.1}s both`,
+                }}
               >
-                <span className="mt-0.5 inline-flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white">
-                  {item.icon}
-                </span>
-                <p className="text-sm font-medium text-white md:text-base">
-                  {item.title}
-                </p>
+                {/* Efeito de brilho no hover */}
+                <div className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div 
+                    className="absolute inset-0"
+                    style={{
+                      background: `radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(${BRAND.baseRgb},0.08), transparent 70%)`
+                    }}
+                  />
+                </div>
+
+                <div className="relative flex items-start gap-4">
+                  <div className="relative">
+                    <span 
+                      className="inline-flex h-12 w-12 flex-none items-center justify-center rounded-xl border-2 shadow-md transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg"
+                      style={{
+                        borderColor: `${BRAND.base}20`,
+                        backgroundColor: `${BRAND.base}08`,
+                        color: BRAND.base
+                      }}
+                    >
+                      <span className="transition-transform duration-300 group-hover:scale-110">
+                        {item.icon}
+                      </span>
+                    </span>
+                    {/* Ponto decorativo */}
+                    <div 
+                      className="absolute -right-1 -top-1 h-3 w-3 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                      style={{ backgroundColor: BRAND.base }}
+                    />
+                  </div>
+                  <div className="flex-1 space-y-1">
+                    <p className="text-base font-semibold text-gray-900 md:text-lg">
+                      {item.title}
+                    </p>
+                    <p className="text-sm leading-relaxed text-gray-600 md:text-base">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Linha decorativa */}
+                <div 
+                  className="absolute bottom-0 left-0 h-0.5 w-0 bg-gradient-to-r transition-all duration-500 group-hover:w-full"
+                  style={{ 
+                    background: `linear-gradient(to right, ${BRAND.base}, transparent)`
+                  }}
+                />
               </li>
             ))}
           </ul>
@@ -71,67 +139,125 @@ export default function Differentials() {
 
         {/* Coluna da imagem */}
         <div className="relative">
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-1 backdrop-blur-sm">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
-              <Image
-                src="/images/buffet-destaque.jpg"
-                alt="Produção gastronômica do buffet com apresentação elegante"
-                fill
-                className="object-cover"
-                priority
-              />
+          {/* Container da imagem com efeitos */}
+          <div className="relative group">
+            {/* Borda decorativa animada */}
+            <div 
+              className="absolute -inset-1 rounded-3xl opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100"
+              style={{
+                background: `linear-gradient(to right, ${BRAND.base}20, ${BRAND.base}10, ${BRAND.base}20)`
+              }}
+            />
+            
+            <div className="relative overflow-hidden rounded-2xl border-2 border-gray-200 bg-gray-50 p-2 shadow-xl transition-all duration-500 group-hover:border-gray-300 group-hover:shadow-2xl">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
+                <Image
+                  src="/img/buffet/destaque.jpeg"
+                  alt="Produção gastronômica do buffet com apresentação elegante"
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  priority
+                />
+                {/* Overlay gradiente sutil */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              </div>
             </div>
+
+            {/* Elementos decorativos flutuantes */}
+            <div 
+              className="pointer-events-none absolute -right-4 -top-4 hidden h-24 w-24 rounded-full blur-2xl transition-transform duration-1000 group-hover:scale-150 md:block"
+              style={{ backgroundColor: `${BRAND.base}10` }}
+            />
+            <div 
+              className="pointer-events-none absolute -bottom-4 -left-4 hidden h-32 w-32 rounded-full blur-2xl transition-transform duration-1000 group-hover:scale-150 md:block"
+              style={{ backgroundColor: `${BRAND.base}10` }}
+            />
           </div>
 
-          {/* brilho sutil */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem]"
+          {/* Badge decorativo */}
+          <div 
+            className="absolute -left-4 -top-4 hidden rounded-2xl border px-4 py-2 shadow-lg md:block"
             style={{
-              background: `radial-gradient(40% 40% at 70% 30%, rgba(255,255,255,0.12), transparent 70%)`,
-              filter: "blur(20px)",
+              borderColor: `${BRAND.base}30`,
+              backgroundColor: `${BRAND.base}08`,
+              backdropFilter: 'blur(8px)'
             }}
-          />
+          >
+            <div className="flex items-center gap-2">
+              <div 
+                className="h-2 w-2 animate-pulse rounded-full"
+                style={{ backgroundColor: BRAND.base }}
+              />
+              <span 
+                className="text-sm font-medium"
+                style={{ color: BRAND.base }}
+              >
+                Experiência Premium
+              </span>
+            </div>
+          </div>
         </div>
       </div>
+
+      {/* Estilos de animação */}
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}} />
     </section>
   );
 }
 
-/* ===== Ícones (SVGs minimalistas) ===== */
+/* ===== Ícones (SVGs elegantes e detalhados) ===== */
 function ChefHatIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M6 11a4 4 0 1 1 2-7 4 4 0 1 1 8 0 4 4 0 1 1 2 7" />
-      <path d="M6 11v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6" />
-      <path d="M8 15h8" />
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3c-2 0-4 1.5-4 3.5v2c0 1.5 1 2.5 2 3v6a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-6c1-.5 2-1.5 2-3v-2c0-2-2-3.5-4-3.5z" />
+      <path d="M8 11h8M10 6h4" />
+      <circle cx="12" cy="9" r="1" fill="currentColor" />
     </svg>
   );
 }
+
 function WaiterIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
-      <circle cx="8" cy="6" r="3" />
-      <path d="M3 21v-2a5 5 0 0 1 10 0v2" />
-      <path d="M14 10h7v2h-7zM18 12v6" />
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="7" r="3.5" />
+      <path d="M5 21v-3a7 7 0 0 1 14 0v3" />
+      <path d="M12 11v10M9 14l3-3 3 3" />
+      <circle cx="12" cy="16" r="1" fill="currentColor" />
     </svg>
   );
 }
+
 function CustomizeIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="3" y="3" width="7" height="7" rx="1.5" />
-      <rect x="14" y="3" width="7" height="7" rx="1.5" />
-      <rect x="3" y="14" width="7" height="7" rx="1.5" />
-      <path d="M14 17l3-3 4 4-3 3-4-4z" />
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="8" height="8" rx="2" />
+      <rect x="13" y="3" width="8" height="8" rx="2" />
+      <rect x="3" y="13" width="8" height="8" rx="2" />
+      <path d="M13 17l4-4 3 3-4 4-3-3z" />
+      <circle cx="16" cy="16" r="1" fill="currentColor" />
     </svg>
   );
 }
+
 function StructureIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M3 12h18M7 3h10l4 9H3l4-9z" />
-      <path d="M6 12v9h12v-9" />
+    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="4" y="2" width="16" height="8" rx="2" />
+      <rect x="4" y="12" width="16" height="10" rx="2" />
+      <path d="M12 2v20M8 10h8M8 16h8" />
+      <circle cx="12" cy="7" r="1" fill="currentColor" />
+      <circle cx="12" cy="17" r="1" fill="currentColor" />
     </svg>
   );
 }

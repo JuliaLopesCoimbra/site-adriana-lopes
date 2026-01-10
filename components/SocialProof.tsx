@@ -6,6 +6,7 @@ type SocialProofProps = {
   ratingValue?: number;
   ratingSource?: string;
   testimonial?: { quote: string; author: string; role?: string };
+  testimonials?: { quote: string; author: string; role?: string }[];
   logos?: { src: string; alt: string }[];
 };
 
@@ -16,13 +17,18 @@ export default function SocialProof({
   yearsLabel = "+20 anos de experiência",
   ratingValue = 4.9,
   ratingSource = "Google",
-  testimonial = {
-    quote: "Organização perfeita e sabor incrível. Recomendo de olhos fechados.",
-    author: "Mariana A.",
-    role: "Evento corporativo",
-  },
+  testimonial,
+  testimonials,
   logos = [],
 }: SocialProofProps) {
+  // Usa testimonials se fornecido, senão usa testimonial único, senão usa default
+  const displayTestimonials = testimonials || (testimonial ? [testimonial] : [
+    {
+      quote: "Organização perfeita e sabor incrível. Recomendo de olhos fechados.",
+      author: "Mariana A.",
+      role: "Evento corporativo",
+    },
+  ]);
   return (
     <section aria-label="Prova social" className="relative">
       <div className="mx-auto max-w-6xl px-6 py-8">
@@ -80,17 +86,23 @@ export default function SocialProof({
           </div>
         )}
 
-        {/* Depoimento compacto (opcional) */}
-        {testimonial && testimonial.quote && (
-          <figure className="mt-8 border-t border-slate-200 pt-6">
-            <blockquote className="text-center text-sm italic text-slate-700">
-              “{testimonial.quote}”
-            </blockquote>
-            <figcaption className="mt-2 text-center text-xs text-slate-500">
-              {testimonial.author}
-              {testimonial.role && <span className="text-slate-400"> • {testimonial.role}</span>}
-            </figcaption>
-          </figure>
+        {/* Depoimentos (opcional) */}
+        {displayTestimonials && displayTestimonials.length > 0 && (
+          <div className="mt-8 border-t border-slate-200 pt-6">
+            <div className="grid gap-6 md:grid-cols-3">
+              {displayTestimonials.map((testimonial, idx) => (
+                <figure key={idx} className="text-center">
+                  <blockquote className="text-sm italic text-slate-700">
+                    "{testimonial.quote}"
+                  </blockquote>
+                  <figcaption className="mt-2 text-xs text-slate-500">
+                    {testimonial.author}
+                    {testimonial.role && <span className="text-slate-400"> • {testimonial.role}</span>}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
         )}
       </div>
     </section>
