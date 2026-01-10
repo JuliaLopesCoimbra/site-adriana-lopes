@@ -13,7 +13,7 @@ export default function Home() {
       <main className="min-h-screen bg-white text-gray-900">
         <HeroBuffet
           bgSrc="/img/buffet/image1.jpeg"
-          primaryHref="https://wa.me/5531999999999?text=Olá,%20quero%20um%20orçamento"
+          primaryHref="https://wa.me/5516992076461?text=Olá,%20quero%20um%20orçamento"
           secondaryHref="#cardapio"
           primaryLabel="Pedir orçamento"
           secondaryLabel="Ver cardápio e pacotes"
